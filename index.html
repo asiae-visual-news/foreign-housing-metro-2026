@@ -261,15 +261,16 @@ button{font:inherit}
 .closing .closing-question{margin:64px 0 0;max-width:32ch;font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.5;color:var(--kr);word-break:keep-all}
 
 /* ───────── 출처 ───────── */
-.source{padding:36px 0 44px;border-top:1px solid var(--night-line);background:var(--night);color:#aeb5c0;font-size:calc(var(--fs-body) / 2);line-height:1.7}
-.source .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
-.source p{margin:0 0 6px}
-.source strong{margin-right:6px;color:#eef0f3}
-.source a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
-.source .credit-note{grid-column:1/-1;margin-top:14px;padding-top:16px;border-top:1px solid var(--night-line);color:#c7ccd4}
+#fhm20261130Credits{padding:36px 0 44px;border-top:1px solid var(--night-line);background:var(--night);color:#aeb5c0;--fhm-credit-size:12px;line-height:1.7}
+#fhm20261130Credits .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
+#fhm20261130Credits p{margin:0 0 6px}
+#fhm20261130Credits strong{margin-right:6px;color:#eef0f3}
+#fhm20261130Credits a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
+#fhm20261130Credits .credit-note{grid-column:1/-1;margin-top:14px;padding-top:16px;border-top:1px solid var(--night-line);color:#c7ccd4}
 
 /* ───────── 반응형 ───────── */
 @media(max-width:900px){
+  #fhm20261130Credits{--fhm-credit-size:11.5px}
   :root{--fs-body:23px;--fs-lead:24px;--fs-h3:24px}
   .wrap{width:min(100% - 44px,720px)}
   .hero{padding:48px 0 72px}
@@ -287,6 +288,7 @@ button{font:inherit}
   .transit-diagram{aspect-ratio:1.35}
 }
 @media(max-width:520px){
+  #fhm20261130Credits{--fhm-credit-size:11px}
   :root{--fs-body:22px;--fs-lead:22px;--fs-h3:22px}
   .wrap{width:calc(100% - 36px)}
   .hero{padding:36px 0 60px}
@@ -332,7 +334,7 @@ button{font:inherit}
   .arrivals-board .ab-to{font-size:23px;white-space:normal;line-height:1.2}
   .arrivals-board .ab-to span{display:block}
   .closing .closing-question{margin-top:44px}
-  .source .wrap{grid-template-columns:1fr}
+  #fhm20261130Credits .wrap{grid-template-columns:1fr}
 }
 .arrivals-board.in-view tbody tr{animation:board-row-in 6s ease-out infinite both}
 .arrivals-board.in-view tbody tr:nth-child(2){animation-delay:.12s}
@@ -570,7 +572,7 @@ button{font:inherit}
   </div>
 </section>
 </main>
-<footer class="source"><div class="wrap"><div class="credit-group"><p><strong>자료</strong>국토교통부, 「2026년 6월 말 기준 외국인 주택·토지 보유통계」(2026.11.30)</p><p><strong>기사</strong>아시아경제, 최대열 기자(2026.11.30) <a class="original-article" href="https://www.asiae.co.kr/article/2026113009232418522" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a></p></div><div class="credit-group"><p><strong>지도</strong>Natural Earth, QGIS</p><p><strong>노선도</strong><a href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf" target="_blank" rel="noopener noreferrer">서울특별시 수도권 지하철 노선도</a> · 한국철도공사</p></div><p class="credit-note">인물과 이동 경로는 가상입니다. 역은 지역을 가리키며, 수치는 시·군·구 전체 주택 보유 현황입니다. 실제 거주지는 확인할 수 없습니다.</p></div></footer>
+<footer id="fhm20261130Credits" class="source" style="font-size:12px!important;font-size:var(--fhm-credit-size,12px)!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;"><div style="font-size:inherit!important;" class="wrap"><div style="font-size:inherit!important;" class="credit-group"><p style="font-size:inherit!important;"><strong style="font-size:inherit!important;">자료</strong>국토교통부, 「2026년 6월 말 기준 외국인 주택·토지 보유통계」(2026.11.30)</p><p style="font-size:inherit!important;"><strong style="font-size:inherit!important;">기사</strong>아시아경제, 최대열 기자(2026.11.30) <a style="font-size:inherit!important;" class="original-article" href="https://www.asiae.co.kr/article/2026113009232418522" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a></p></div><div style="font-size:inherit!important;" class="credit-group"><p style="font-size:inherit!important;"><strong style="font-size:inherit!important;">지도</strong>Natural Earth, QGIS</p><p style="font-size:inherit!important;"><strong style="font-size:inherit!important;">노선도</strong><a style="font-size:inherit!important;" href="https://english.seoul.go.kr/wp-content/uploads/2025/09/route-map.pdf" target="_blank" rel="noopener noreferrer">서울특별시 수도권 지하철 노선도</a> · 한국철도공사</p></div><p style="font-size:inherit!important;" class="credit-note">인물과 이동 경로는 가상입니다. 역은 지역을 가리키며, 수치는 시·군·구 전체 주택 보유 현황입니다. 실제 거주지는 확인할 수 없습니다.</p></div></footer>
 </div>
 <script>
 (()=>{
