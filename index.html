@@ -1,7 +1,3 @@
-
-
-
-
 <!doctype html>
 <html lang="ko">
 <head>
@@ -166,27 +162,27 @@ button{font:inherit}
 .rail-window-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 25%,#fff4 25% 31%,transparent 31% 66%,#fff3 66% 74%,transparent 74%)}
 .rail-window svg{width:160%;height:100%;max-width:none}
 .rail-hills{fill:var(--hills)}.rail-skyline{fill:var(--city)}.rail-foreground{fill:#353f52}
-.rail-scene.in-view .rail-doors i:first-child{animation:rail-left 7.5s ease-in-out both}
-.rail-scene.in-view .rail-doors i:last-child{animation:rail-right 7.5s ease-in-out both}
-.rail-scene.in-view .rail-person{animation:rail-person 7.5s ease-in-out both}
-.rail-scene.in-view .rail-origin{animation:rail-origin 7.5s steps(1) both}
-.rail-scene.in-view .rail-destination{animation:rail-destination 7.5s steps(1) both}
-.rail-scene.in-view .rail-window{animation:rail-window 7.5s ease-in-out both}
-.rail-scene.in-view .rail-window svg{animation:rail-landscape 7.5s linear both}
-@keyframes rail-left{0%,9%,34%,73%{transform:translateX(0)}17%,28%,82%,100%{transform:translateX(-93%)}}
-@keyframes rail-right{0%,9%,34%,73%{transform:translateX(0)}17%,28%,82%,100%{transform:translateX(93%)}}
-@keyframes rail-person{0%,16%{opacity:1;left:30%;transform:translate(-50%,0)}22%{transform:translate(-50%,-4px)}28%{opacity:1;left:50%}34%,74%{opacity:0;left:50%}82%{opacity:1;left:50%}90%{transform:translate(-50%,-5px)}100%{opacity:1;left:73%;transform:translate(-50%,0)}}
-@keyframes rail-origin{0%{opacity:1}62%,100%{opacity:0}}
-@keyframes rail-destination{0%{opacity:0}62%,100%{opacity:1}}
-@keyframes rail-window{0%,33%,74%,100%{opacity:0}39%,68%{opacity:1}}
-@keyframes rail-landscape{0%,33%{transform:translateX(0)}75%,100%{transform:translateX(-37%)}}
+.rail-scene.in-view .rail-doors i:first-child{animation:rail-left 10s ease-in-out infinite}
+.rail-scene.in-view .rail-doors i:last-child{animation:rail-right 10s ease-in-out infinite}
+.rail-scene.in-view .rail-person{animation:rail-person 10s ease-in-out infinite}
+.rail-scene.in-view .rail-origin{animation:rail-origin 10s steps(1) infinite}
+.rail-scene.in-view .rail-destination{animation:rail-destination 10s steps(1) infinite}
+.rail-scene.in-view .rail-window{animation:rail-window 10s ease-in-out infinite}
+.rail-scene.in-view .rail-window svg{animation:rail-landscape 10s linear infinite}
+@keyframes rail-left{0%,6.75%,25.5%,54.75%{transform:translateX(0)}12.75%,21%,61.5%,75%,100%{transform:translateX(-93%)}}
+@keyframes rail-right{0%,6.75%,25.5%,54.75%{transform:translateX(0)}12.75%,21%,61.5%,75%,100%{transform:translateX(93%)}}
+@keyframes rail-person{0%,12%{opacity:1;left:30%;transform:translate(-50%,0)}16.5%{transform:translate(-50%,-4px)}21%{opacity:1;left:50%}25.5%,55.5%{opacity:0;left:50%}61.5%{opacity:1;left:50%}67.5%{transform:translate(-50%,-5px)}75%,100%{opacity:1;left:73%;transform:translate(-50%,0)}}
+@keyframes rail-origin{0%{opacity:1}46.5%,75%,100%{opacity:0}}
+@keyframes rail-destination{0%{opacity:0}46.5%,75%,100%{opacity:1}}
+@keyframes rail-window{0%,24.75%,55.5%,75%,100%{opacity:0}29.25%,51%{opacity:1}}
+@keyframes rail-landscape{0%,24.75%{transform:translateX(0)}56.25%,75%,100%{transform:translateX(-37%)}}
 .arrival-strip{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;gap:26px;padding:22px 28px;border-top:4px solid var(--c);border-radius:0 0 20px 20px;background:var(--night);color:#fff}
 .arrival-body{display:grid;gap:12px;min-width:0}
 /* 인물 사진: 원본과 같은 크기·여백·슬라이드인 */
 .traveler-avatar{display:grid;place-items:end center;width:140px;height:204px;padding:4px;overflow:hidden;border-radius:14px;background:#242d3b;box-shadow:inset 0 0 0 1px var(--c-soft)}
 .traveler-avatar .illustrated-person{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-.arrival-strip .traveler-avatar{transform:translateX(-8px);opacity:.65;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
-.arrival-strip.in-view .traveler-avatar{transform:translateX(0);opacity:1}
+.arrival-strip.in-view .traveler-avatar{animation:arrival-avatar-in 7s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes arrival-avatar-in{0%,100%{transform:translateX(-8px);opacity:.65}10%,94%{transform:translateX(0);opacity:1}}
 .arrival-route{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:var(--fs-cap);line-height:1.4;color:#b9c1cd}
 .arrival-route i{font-style:normal;color:var(--kr)}
 .arrival-route .nowrap{white-space:nowrap}
@@ -239,8 +235,9 @@ button{font:inherit}
 .rank-place small{display:block;margin-top:2px;font-size:var(--fs-cap);font-weight:500;color:var(--muted)}
 .rank-value{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank-track{grid-column:1/-1;height:12px;border-radius:99px;background:#efeee9;overflow:hidden}
-.rank-fill{width:0;height:100%;border-radius:inherit;background:var(--c);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.rank-card.in-view .rank-fill{width:var(--w)}
+.rank-fill{display:block;width:var(--w);height:100%;border-radius:inherit;background:var(--c)}
+.rank-card.in-view .rank-fill{animation:rank-fill-in 7s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes rank-fill-in{0%,100%{width:0}15%,92%{width:var(--w)}}
 .rank-total{display:grid;gap:6px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .rank-total strong{font-size:36px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank-total span{font-size:var(--fs-cap);line-height:1.5;color:var(--muted)}
@@ -264,7 +261,7 @@ button{font:inherit}
 .closing .closing-question{margin:64px 0 0;max-width:32ch;font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.5;color:var(--kr);word-break:keep-all}
 
 /* ───────── 출처 ───────── */
-.source{padding:36px 0 44px;border-top:1px solid var(--night-line);background:var(--night);color:#aeb5c0;font-size:var(--fs-cap);line-height:1.7}
+.source{padding:36px 0 44px;border-top:1px solid var(--night-line);background:var(--night);color:#aeb5c0;font-size:calc(var(--fs-body) / 2);line-height:1.7}
 .source .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
 .source p{margin:0 0 6px}
 .source strong{margin-right:6px;color:#eef0f3}
@@ -337,18 +334,12 @@ button{font:inherit}
   .closing .closing-question{margin-top:44px}
   .source .wrap{grid-template-columns:1fr}
 }
-.motion-replay{display:none}
-.rank-card.motion-reset .rank-fill{transition:none}
-@media(max-width:767px){
-  .motion-replay{display:inline-block;min-height:44px;margin:10px 0 0;padding:8px 15px;border:1px solid #56627a;border-radius:999px;background:#242d3b;color:#fff;font:inherit}
-  .arrivals-board.in-view tbody tr{animation:board-row-in .55s ease-out both}
-  .arrivals-board.in-view tbody tr:nth-child(2){animation-delay:.12s}
-  .arrivals-board.in-view tbody tr:nth-child(3){animation-delay:.24s}
-}
-@keyframes board-row-in{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.arrivals-board.in-view tbody tr{animation:board-row-in 6s ease-out infinite both}
+.arrivals-board.in-view tbody tr:nth-child(2){animation-delay:.12s}
+.arrivals-board.in-view tbody tr:nth-child(3){animation-delay:.24s}
+@keyframes board-row-in{0%,100%{opacity:.42;transform:translateY(6px)}9%,94%{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){
-  *:not(.motion-opt-in *),*:not(.motion-opt-in *)::before,*:not(.motion-opt-in *)::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .rail-scene.in-view:not(.motion-opt-in) *,.rail-scene.in-view:not(.motion-opt-in) *::before{animation:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -585,43 +576,18 @@ button{font:inherit}
 (()=>{
  const dots=document.getElementById('dotGrid');
  if(dots){const f=document.createDocumentFragment();for(let i=0;i<1000;i++){const d=document.createElement('i');if(i<6)d.className='on';f.appendChild(d);}dots.appendChild(f);}
- const mobile=matchMedia('(max-width:767px)').matches;
- const targets=document.querySelectorAll(mobile
-   ? '.rank-card,.rail-scene,.arrival-strip,.arrivals-board'
-   : '.rank-card,.rail-scene,.arrival-strip');
- if(mobile){
-  targets.forEach(target=>{
-   if(target.matches('.arrival-strip'))return;
-   const button=document.createElement('button');
-   button.type='button';
-   button.className='motion-replay';
-   button.textContent=target.matches('.rail-scene')?'인물 장면 다시 보기 ↻':'표 효과 다시 보기 ↻';
-   target.insertAdjacentElement('afterend',button);
-   button.addEventListener('click',()=>{
-    target.classList.add('motion-opt-in');
-    target.classList.add('motion-reset');
-    target.classList.remove('in-view');
-    void target.offsetWidth;
-    target.classList.remove('motion-reset');
-    target.classList.add('in-view');
-   });
-  });
- }
+ var targets=document.querySelectorAll('.rank-card,.rail-scene,.arrival-strip,.arrivals-board');
+ var visibilityThreshold=.2;
  if('IntersectionObserver' in window){
-  const pending=new Map();
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   const ratio=mobile&&entry.target.matches('.rail-scene')?.55:.2;
-   if(!entry.isIntersecting||entry.intersectionRatio<ratio)return;
-   pending.get(entry.target).classList.add('in-view');
-   io.unobserve(entry.target);
-   pending.delete(entry.target);
-  }),{threshold:mobile?[.2,.55]:.2});
-  targets.forEach(target=>{
-   const anchor=mobile&&target.matches('.rank-card')?target.querySelector('.rank-list')||target:target;
-   pending.set(anchor,target);
-   io.observe(anchor);
-  });
- }else targets.forEach(target=>target.classList.add('in-view'));
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    entry.target.classList.toggle('in-view',entry.isIntersecting&&entry.intersectionRatio>=visibilityThreshold);
+   });
+  },{threshold:visibilityThreshold});
+  Array.prototype.forEach.call(targets,function(target){observer.observe(target);});
+ }else{
+  Array.prototype.forEach.call(targets,function(target){target.classList.add('in-view');});
+ }
 })();
 </script>
 <script>
@@ -652,9 +618,10 @@ button{font:inherit}
   it.mp.setAttribute('stroke-dashoffset',(it.len*(1-t)).toFixed(1));
  };
  const pulse=()=>{if(!halo)return;halo.classList.remove('pulse');void halo.getBBox();halo.classList.add('pulse')};
- let raf=0;
+ let raf=0,replayTimer=0,inView=false;
  const reset=()=>items.forEach(it=>{it.done=false;it.g.classList.remove('landed');place(it,0)});
  const fly=()=>{
+  clearTimeout(replayTimer);
   cancelAnimationFrame(raf);reset();if(btn)btn.hidden=true;
   const start=performance.now();
   const step=now=>{
@@ -665,7 +632,10 @@ button{font:inherit}
     if(k>=1&&!it.done){it.done=true;it.g.classList.add('landed');pulse()}
     if(!it.done)all=false;
    });
-   if(all){if(btn)btn.hidden=false}else raf=requestAnimationFrame(step);
+   if(all){
+    if(btn)btn.hidden=false;
+    if(inView&&!reduce)replayTimer=setTimeout(fly,2500);
+   }else raf=requestAnimationFrame(step);
   };
   raf=requestAnimationFrame(step);
  };
@@ -678,7 +648,25 @@ button{font:inherit}
  reset();
  if(btn)btn.addEventListener('click',fly);
  const board=svg.closest('.pacific-board')||svg;
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&(!mobile||e.intersectionRatio>=.6))){io.disconnect();fly()}},{threshold:mobile?.6:.3});io.observe(mobile?svg:board)}else fly();
+ if('IntersectionObserver' in window){
+  const threshold=.3;
+  const io=new IntersectionObserver(entries=>{
+   const entry=entries[entries.length-1];
+   const visible=entry.isIntersecting&&entry.intersectionRatio>=threshold;
+   if(visible===inView)return;
+   inView=visible;
+   if(inView)fly();
+   else{
+    clearTimeout(replayTimer);
+    cancelAnimationFrame(raf);
+    if(btn)btn.hidden=true;
+   }
+  },{threshold});
+  io.observe(mobile?svg:board);
+ }else{
+  inView=true;
+  fly();
+ }
 })();
 </script>
 <script>
@@ -710,7 +698,3 @@ button{font:inherit}
 </script>
 </body>
 </html>
-
-
-
-
