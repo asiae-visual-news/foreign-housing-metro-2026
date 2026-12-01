@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141a24">
 <title>저 외국인 어디에 살까?</title>
-<link rel="stylesheet" href="./assets/editorial.css">
 <style>
+/* 글꼴: 저장소 루트의 Noto 웹폰트(OFL) 사용 */
+@font-face{font-family:'FHM Sans';src:url('./noto-sans-kr-regular.woff') format('woff');font-weight:100 549;font-style:normal;font-display:swap}
+@font-face{font-family:'FHM Sans';src:url('./noto-sans-kr-bold.woff') format('woff');font-weight:550 900;font-style:normal;font-display:swap}
+@font-face{font-family:'FHM Serif';src:url('./noto-serif-kr-regular.woff') format('woff');font-weight:100 549;font-style:normal;font-display:swap}
+@font-face{font-family:'FHM Serif';src:url('./noto-serif-kr-bold.woff') format('woff');font-weight:550 900;font-style:normal;font-display:swap}
 /* ───────── 디자인 토큰 ─────────
    국가 색은 페이지 전체에서 하나로 고정: 중국=코랄, 미국=블루, 캐나다=그린.
    노랑(--kr)은 '한국·도착지'에만 씀. 글자 크기는 22px를 하한으로 두고 위계를 그 위에 쌓음. */
@@ -19,8 +23,8 @@
   --us:#4a6fd8;--us-soft:#a9bcff;--us-ink:#3352b3;--us-bg:#edf0f7;--us-bub:rgba(140,166,255,.32);
   --ca:#2f8a65;--ca-soft:#8fd3b4;--ca-ink:#22704f;--ca-bg:#e9f1ec;--ca-bub:rgba(120,205,168,.30);
   --etc:#bfc1c6;
-  --serif:'Maru Buri','Noto Serif KR',Georgia,serif;
-  --sans:'Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --serif:'FHM Serif','Noto Serif KR','Maru Buri',Georgia,serif;
+  --sans:'FHM Sans','Noto Sans KR','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   --fs-cap:22px;--fs-body:24px;--fs-lead:26px;--fs-h3:26px;
   --radius:22px;
 }
@@ -137,7 +141,7 @@ button{font:inherit}
 /* 열차 장면 + 도착 안내 띠 */
 .chapter .rail-frame{position:relative;margin:44px 0 0}
 .rail-scene .rail-credit{position:absolute;z-index:6;top:14px;left:14px;margin:0;padding:4px 10px;border-radius:6px;background:#121822cc;color:#fff;font-size:var(--fs-cap);font-weight:600;line-height:1.3;pointer-events:none}
-.rail-scene{--train:#587494;--wall:#e0d5c7;--sky:#b6d2dc;--hills:#8b9f90;--city:#5d7382;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.1;margin:0;border-radius:20px 20px 0 0;background:#1f2c39}
+.rail-frame .rail-scene,.rail-scene{--train:#587494;--wall:#e0d5c7;--sky:#b6d2dc;--hills:#8b9f90;--city:#5d7382;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.1;margin:0;border-radius:20px 20px 0 0;background:#1f2c39}
 .rail-scene.gangnam{--train:#5a6794;--wall:#cbd3df;--sky:#c4d0e4;--hills:#8195ac;--city:#586b90}
 .rail-scene.evening{--train:#4f7466;--wall:#d6dfd8;--sky:#e2b5aa;--hills:#9a8fa3;--city:#5b6a80}
 .rail-platform,.rail-window{position:absolute;inset:0;overflow:hidden}
@@ -404,13 +408,13 @@ button{font:inherit}
         <div class="rail-platform">
           <div class="rail-sign"><span class="rail-origin">인천공항</span><span class="rail-destination">부천역</span></div>
           <div class="rail-floor"></div>
-          <div class="rail-person"><img class="full-figure illustrated-person" src="./assets/beijing-red-coat.webp" width="560" height="840" alt="" decoding="async"></div>
+          <div class="rail-person"><img class="full-figure illustrated-person" src="./beijing-red-coat.webp" width="560" height="840" alt="" decoding="async"></div>
           <div class="rail-doors"><i></i><i></i></div>
         </div>
         <div class="rail-window"><div class="rail-window-pane"><svg viewBox="0 0 430 90" preserveAspectRatio="none" aria-hidden="true"><path class="rail-hills" d="M0 65Q58 23 120 57T232 52T342 54T430 51V90H0Z"/><g class="rail-skyline"><rect x="6" y="64" width="26" height="20" rx="2"/><rect x="42" y="50" width="33" height="34" rx="2"/><rect x="88" y="61" width="28" height="23" rx="2"/><rect x="132" y="43" width="35" height="41" rx="2"/><rect x="184" y="54" width="32" height="30" rx="2"/><rect x="236" y="50" width="43" height="34" rx="2"/><rect x="300" y="59" width="31" height="25" rx="2"/><rect x="349" y="46" width="35" height="38" rx="2"/><rect x="398" y="55" width="31" height="29" rx="2"/></g><path class="rail-foreground" d="M0 82h430v8H0z M0 77h430v2H0z"/></svg></div></div>
       </figure>
       <div class="arrival-strip">
-        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./assets/beijing-red-coat.webp" width="560" height="840" alt="" decoding="async"></div>
+        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./beijing-red-coat.webp" width="560" height="840" alt="" decoding="async"></div>
         <div class="arrival-body">
           <div class="arrival-route"><span>베이징</span><i aria-hidden="true">✈</i><span>인천공항</span><span class="nowrap"><i aria-hidden="true">→</i> 지하철</span></div>
           <div class="arrival-sign"><small>도착</small><strong>부천역</strong><span>부천시 중국 국적 보유 주택 <b>5400가구</b></span></div>
@@ -455,13 +459,13 @@ button{font:inherit}
         <div class="rail-platform">
           <div class="rail-sign"><span class="rail-origin">인천공항</span><span class="rail-destination">강남역</span></div>
           <div class="rail-floor"></div>
-          <div class="rail-person"><img class="full-figure illustrated-person" src="./assets/new-york-blue-varsity.webp" width="560" height="840" alt="" decoding="async"></div>
+          <div class="rail-person"><img class="full-figure illustrated-person" src="./new-york-blue-varsity.webp" width="560" height="840" alt="" decoding="async"></div>
           <div class="rail-doors"><i></i><i></i></div>
         </div>
         <div class="rail-window"><div class="rail-window-pane"><svg viewBox="0 0 430 90" preserveAspectRatio="none" aria-hidden="true"><path class="rail-hills" d="M0 65Q58 23 120 57T232 52T342 54T430 51V90H0Z"/><g class="rail-skyline"><rect x="5" y="33" width="27" height="51" rx="2"/><rect x="45" y="45" width="36" height="39" rx="2"/><rect x="86" y="19" width="25" height="65" rx="2"/><rect x="125" y="30" width="31" height="54" rx="2"/><rect x="179" y="8" width="35" height="76" rx="2"/><rect x="225" y="29" width="25" height="55" rx="2"/><rect x="260" y="11" width="42" height="73" rx="2"/><rect x="319" y="35" width="45" height="49" rx="2"/><rect x="383" y="18" width="39" height="66" rx="2"/></g><path class="rail-foreground" d="M0 82h430v8H0z M0 77h430v2H0z"/></svg></div></div>
       </figure>
       <div class="arrival-strip">
-        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./assets/new-york-blue-varsity.webp" width="560" height="840" alt="" decoding="async"></div>
+        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./new-york-blue-varsity.webp" width="560" height="840" alt="" decoding="async"></div>
         <div class="arrival-body">
           <div class="arrival-route"><span>뉴욕</span><i aria-hidden="true">✈</i><span>인천공항</span><span class="nowrap"><i aria-hidden="true">→</i> 지하철</span></div>
           <div class="arrival-sign"><small>도착</small><strong>강남역</strong><span>강남구 미국 국적 보유 주택 <b>1495가구</b></span></div>
@@ -506,13 +510,13 @@ button{font:inherit}
         <div class="rail-platform">
           <div class="rail-sign"><span class="rail-origin">인천공항</span><span class="rail-destination">강남역</span></div>
           <div class="rail-floor"></div>
-          <div class="rail-person"><img class="full-figure illustrated-person" src="./assets/vancouver-canada-woman.webp" width="560" height="840" alt="" decoding="async"></div>
+          <div class="rail-person"><img class="full-figure illustrated-person" src="./vancouver-canada-woman.webp" width="560" height="840" alt="" decoding="async"></div>
           <div class="rail-doors"><i></i><i></i></div>
         </div>
         <div class="rail-window"><div class="rail-window-pane"><svg viewBox="0 0 430 90" preserveAspectRatio="none" aria-hidden="true"><path class="rail-hills" d="M0 65Q58 23 120 57T232 52T342 54T430 51V90H0Z"/><g class="rail-skyline"><rect x="5" y="33" width="27" height="51" rx="2"/><rect x="45" y="45" width="36" height="39" rx="2"/><rect x="86" y="19" width="25" height="65" rx="2"/><rect x="125" y="30" width="31" height="54" rx="2"/><rect x="179" y="8" width="35" height="76" rx="2"/><rect x="225" y="29" width="25" height="55" rx="2"/><rect x="260" y="11" width="42" height="73" rx="2"/><rect x="319" y="35" width="45" height="49" rx="2"/><rect x="383" y="18" width="39" height="66" rx="2"/></g><path class="rail-foreground" d="M0 82h430v8H0z M0 77h430v2H0z"/></svg></div></div>
       </figure>
       <div class="arrival-strip">
-        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./assets/vancouver-canada-woman.webp" width="560" height="840" alt="" decoding="async"></div>
+        <div class="traveler-avatar" aria-hidden="true"><img class="full-figure illustrated-person" src="./vancouver-canada-woman.webp" width="560" height="840" alt="" decoding="async"></div>
         <div class="arrival-body">
           <div class="arrival-route"><span>밴쿠버</span><i aria-hidden="true">✈</i><span>인천공항</span><span class="nowrap"><i aria-hidden="true">→</i> 지하철</span></div>
           <div class="arrival-sign"><small>도착</small><strong>강남역</strong><span>강남구 캐나다 국적 보유 주택 <b>517가구</b></span></div>
@@ -625,7 +629,7 @@ button{font:inherit}
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fly()}},{threshold:.3});io.observe(board)}else fly();
 })();
 </script>
-<script src="./assets/embed-height.js" defer></script>
+<script src="./embed-height.js" defer></script>
 <script>
 /* 임베드 높이 자동 맞춤: 부모 페이지에 콘텐츠 높이를 알림 (한 줄 임베드 코드와 짝) */
 (()=>{if(window.parent===window)return;let last=0;const send=()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({type:'foreign-housing-metro-2026:height',height:h},'*')}};addEventListener('load',send);addEventListener('resize',send);if('ResizeObserver' in window)new ResizeObserver(send).observe(document.body);send();})();
